@@ -34,8 +34,9 @@ try:
     jour = date_obj.day
     mois_nom = mois[date_obj.month]
     annee = date_obj.year
+    semaine = date_obj.isocalendar().week
 
-    print(f"{date_str} = {jour_semaine} {jour} {mois_nom} {annee}")
+    print(f"{date_str} = {jour_semaine} {jour} {mois_nom} {annee} de la semaine {semaine}")
 
 except ValueError:
     print("Format invalide. Utilisez JJ/MM/AAAA.")
