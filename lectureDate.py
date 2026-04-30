@@ -1,5 +1,7 @@
+import streamlit as st
 from datetime import datetime
 
+# Dictionnaires
 jours = {
     0: "lundi",
     1: "mardi",
@@ -25,18 +27,22 @@ mois = {
     12: "décembre"
 }
 
-date_str = input("Entrez une date au format JJ/MM/AAAA : ")
+# Interface
+st.title("📅 Convertisseur de date")
 
-try:
-    date_obj = datetime.strptime(date_str, "%d/%m/%Y")
+date_str = st.text_input("Entrez une date au format JJ/MM/AAAA :")
 
-    jour_semaine = jours[date_obj.weekday()]
-    jour = date_obj.day
-    mois_nom = mois[date_obj.month]
-    annee = date_obj.year
-    semaine = date_obj.isocalendar().week
+if st.button("Convertir"):
+    try:
+        date_obj = datetime.strptime(date_str, "%d/%m/%Y")
 
-    print(f"{date_str} = {jour_semaine} {jour} {mois_nom} {annee} de la semaine {semaine}")
+        jour_semaine = jours[date_obj.weekday()]
+        jour = date_obj.day
+        mois_nom = mois[date_obj.month]
+        annee = date_obj.year
+        semaine = date_obj.isocalendar().week
 
-except ValueError:
-    print("Format invalide. Utilisez JJ/MM/AAAA.")
+        st.success(f"{date_str} = {jour_semaine} {jour} {mois_nom} {annee} (semaine {semaine})")
+
+    except ValueError:
+        st.error("Format invalide. Utilisez JJ/MM/AAAA.")
